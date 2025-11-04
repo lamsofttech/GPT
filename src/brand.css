@@ -1,0 +1,9 @@
+/* src/brand.css */
+:root{
+  --isp-blue:  #1F6FB2;  /* primary  */
+  --isp-green: #2BAE66;  /* secondary */
+  --isp-accent:#F59E0B;  /* accent    */
+  --isp-navy:  #0B1220;  /* bg        */
+  --isp-slate: #0E1628;  /* overlay   */
+  --isp-bubble:#1f2937;  /* bot bubble*/
+}

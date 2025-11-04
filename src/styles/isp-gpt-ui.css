@@ -1,0 +1,1278 @@
+/* ==========================================
+   ISP GPT — Killer UI/UX CSS Revamp
+   Drop-in replacement styles (no JS changes)
+   Files covered in this single stylesheet:
+   - pane-gpt.css
+   - comparative-ai.css
+   - styles/ai-helpers.css
+   - styles/engine-modal.css
+
+   Notes:
+   • Purely presentational. No functionality changed.
+   • Uses CSS variables + prefers-color-scheme.
+   • Honors prefers-reduced-motion.
+   • Works with existing classNames in your code.
+   ========================================== */
+
+/* ------------------------------------------
+   Design tokens
+------------------------------------------- */
+:root {
+    /* Brand */
+    --brand: #5b7cff;
+    --brand-600: #4a67d9;
+    --brand-700: #3a52ad;
+    --accent: #22c55e;
+    --accent-600: #17a34a;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+
+    /* Neutrals */
+    --bg: #0b0d12;
+    --bg-elev: #121622;
+    --bg-card: #0f1422cc;
+    /* glass */
+    --text: #e8ecf5;
+    --text-dim: #aab3c7;
+    --text-muted: #94a3b8;
+    --border: #1f2b3d;
+
+    /* Surfaces */
+    --surface-1: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    --glass: rgba(255, 255, 255, 0.06);
+
+    /* Effects */
+    --shadow-1: 0 6px 20px rgba(0, 0, 0, 0.25);
+    --shadow-2: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --ring: 0 0 0 3px rgba(91, 124, 255, 0.3);
+    --radius: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+    --pad: 16px;
+    --gap: 12px;
+    --blur: 12px;
+}
+
+/* never let the primary action shrink or wrap */
+.ai-fixed-btn {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    /* flex-none; same as shrink-0 & basis-auto */
+    min-width: 160px;
+    /* lock a sane minimum */
+    height: 36px;
+    /* shadcn 'sm' ~ h-9; match what you use */
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg: #f6f7fb;
+        --bg-elev: #ffffff;
+        --bg-card: #ffffffe6;
+        --text: #0f172a;
+        --text-dim: #2b364d;
+        --text-muted: #475569;
+        --border: #e5e7eb;
+        --surface-1: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.02));
+        --glass: rgba(255, 255, 255, 0.7);
+        --ring: 0 0 0 3px rgba(91, 124, 255, 0.18);
+    }
+}
+
+/* ------------------------------------------
+   Base layout & utilities
+------------------------------------------- */
+body {
+    background: radial-gradient(1200px 600px at 10% -10%, #2b3b5a66 0%, transparent 50%),
+        radial-gradient(1000px 500px at 90% -20%, #5b7cff22 0%, transparent 50%),
+        var(--bg);
+    color: var(--text);
+}
+
+#pane-gpt.ai-wrap {
+    padding-bottom: 32px;
+}
+
+.ai-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 16px;
+}
+
+.ai-flex-row {
+    display: flex;
+}
+
+.ai-gap-8 {
+    gap: 8px;
+}
+
+.ai-align-center {
+    align-items: center;
+}
+
+.ai-minw-0 {
+    min-width: 0;
+}
+
+.minw-220 {
+    min-width: 220px;
+}
+
+.minw-240 {
+    min-width: 240px;
+}
+
+.minw-280 {
+    min-width: 280px;
+}
+
+.mt-1 {
+    margin-top: 8px;
+}
+
+/* ------------------------------------------
+   Ribbon / Header
+------------------------------------------- */
+.ai-ribbon.ai-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.0)), var(--bg);
+    backdrop-filter: blur(var(--blur));
+    border-bottom: 1px solid var(--border);
+}
+
+.ai-ribbon-left img {
+    border-radius: 12px;
+    box-shadow: var(--shadow-1);
+}
+
+.ai-h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.ai-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.ai-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.2);
+}
+
+.ai-online {
+    font-weight: 600;
+}
+
+/* ------------------------------------------
+   Buttons & Inputs (global)
+------------------------------------------- */
+.btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: var(--shadow-1);
+    transition: transform .12s ease, box-shadow .12s ease, background .2s ease, border-color .2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-1), var(--ring);
+}
+
+.btn-primary {
+    background: linear-gradient(180deg, var(--brand), var(--brand-600));
+    border-color: transparent;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.05);
+}
+
+.btn-success {
+    background: linear-gradient(180deg, var(--accent), var(--accent-600));
+    border-color: transparent;
+}
+
+.btn-light {
+    background: var(--bg-elev);
+}
+
+.form-control,
+.form-select,
+.ai-input,
+.ai-email-top {
+    background: var(--bg-elev);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.form-control:focus,
+.form-select:focus,
+.ai-input:focus,
+.ai-email-top:focus {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+/* Subtle icon button for composer */
+.ai-icon-btn.send {
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.ai-icon-btn.send:hover {
+    background: var(--surface-1);
+}
+
+/* ------------------------------------------
+   Cards & grid
+------------------------------------------- */
+.ai-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+    overflow: hidden;
+}
+
+.ai-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: var(--surface-1);
+}
+
+.ai-card__label {
+    font-weight: 700;
+}
+
+.ai-card__fields {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+}
+
+.ai-pad {
+    padding: 16px;
+}
+
+.ai-border-bottom {
+    border-bottom: 1px solid var(--border);
+}
+
+.ai-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.ai-grid.with-profile {
+    grid-template-columns: 1fr 360px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .ai-grid.with-profile {
+        grid-template-columns: 1fr;
+    }
+}
+
+.main-col>.ai-card {
+    padding: 0;
+}
+
+.profile-col {
+    position: sticky;
+    top: 76px;
+    height: fit-content;
+}
+
+/* ------------------------------------------
+   Segmented control (tab switch)
+------------------------------------------- */
+.ai-seg {
+    display: inline-flex;
+    background: var(--bg-elev);
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+.ai-seg-btn {
+    border: 0;
+    background: transparent;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+.ai-seg-btn.active {
+    background: var(--surface-1);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.ai-seg-btn:hover {
+    color: var(--text);
+}
+
+/* ------------------------------------------
+   Top-5 / Results
+------------------------------------------- */
+.ai-top5-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ai-top5-meta {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.ai-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-top5-list {
+    list-style: none;
+    margin: 0;
+    padding: 10px 12px 16px;
+    display: grid;
+    gap: 10px;
+}
+
+.ai-top5-item {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+}
+
+.ai-top5-item .ai-top5-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ai-top5-title {
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+.ai-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.ai-chip.warn {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+/* Call-to-action */
+.ai-cta {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--brand), var(--brand-600));
+    color: white;
+    box-shadow: var(--shadow-1);
+}
+
+.ai-cta:hover {
+    filter: brightness(1.05);
+}
+
+/* Killer highlight card */
+.ai-top5-item.ai-killer {
+    border-width: 0;
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.06));
+    box-shadow: 0 10px 40px rgba(34, 197, 94, 0.08);
+}
+
+/* Badges cloud */
+.ai-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* Because-you */
+.ai-because {
+    color: var(--text-dim);
+}
+
+/* Exams block */
+.funding-wrap {
+    border: 1px dashed var(--border);
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.funding-title {
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+/* PDF button pulse when enabled */
+.pulse {
+    animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-1px) scale(1.01);
+    }
+}
+
+/* ------------------------------------------
+   Forms & Helpers
+------------------------------------------- */
+.ai-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ai-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+.ai-help {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.ai-inline {
+    display: flex;
+    align-items: center;
+}
+
+.ai-or {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    position: relative;
+    padding: 0 8px;
+}
+
+.ai-or span {
+    background: transparent;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px dashed var(--border);
+}
+
+/* Shimmer loader utility (use existing loading flag) */
+.loading,
+[aria-busy="true"] {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after,
+[aria-busy="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.04) 40%, transparent 80%);
+    animation: shimmer 1.4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    from {
+        background-position: -200% 0;
+    }
+
+    to {
+        background-position: 200% 0;
+    }
+}
+
+/* ------------------------------------------
+   Chat — Knowledge Base
+------------------------------------------- */
+.ai-chat {
+    display: flex;
+    flex-direction: column;
+    min-height: 60vh;
+}
+
+.ai-chat-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-1);
+}
+
+.ai-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--brand), var(--brand-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #fff;
+    margin-right: 10px;
+    box-shadow: var(--shadow-1);
+}
+
+.ai-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ai-chat-body {
+    padding: 16px;
+    overflow: auto;
+    max-height: 60vh;
+    scrollbar-width: thin;
+}
+
+.ai-chat-body::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.ai-chat-body::-webkit-scrollbar-thumb {
+    background: #3a4b6a;
+    border-radius: 999px;
+}
+
+.ai-msg {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.ai-msg.user {
+    justify-content: flex-end;
+}
+
+.ai-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111827;
+    border: 1px solid var(--border);
+}
+
+.ai-bubble {
+    max-width: 75%;
+    padding: 12px 14px;
+    border-radius: 16px;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+}
+
+.ai-msg.user .ai-bubble {
+    background: linear-gradient(180deg, var(--brand), var(--brand-600));
+    color: white;
+    border: 0;
+}
+
+.ai-name {
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--text-dim);
+}
+
+.ai-chat-footer {
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    background: var(--bg-elev);
+}
+
+.ai-composer {
+    display: flex;
+}
+
+.ai-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.ai-input {
+    resize: none;
+    min-height: 46px;
+    max-height: 160px;
+    width: 100%;
+    background: var(--bg-elev);
+}
+
+/* ------------------------------------------
+   Engine Modal
+------------------------------------------- */
+.engine-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 13, 0.55);
+    backdrop-filter: blur(var(--blur));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 50;
+}
+
+.engine-modal-card {
+    width: 100%;
+    max-width: 760px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+    animation: floatIn .24s ease;
+}
+
+.engine-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: var(--surface-1);
+}
+
+.engine-modal-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.engine-modal-close {
+    border: 0;
+    background: transparent;
+    font-size: 1.1rem;
+    color: var(--text);
+    opacity: .7;
+    cursor: pointer;
+}
+
+.engine-modal-close:hover {
+    opacity: 1;
+}
+
+.engine-modal-subtitle {
+    color: var(--text-muted);
+    margin: 12px 18px;
+}
+
+.engine-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0 18px 18px;
+}
+
+.engine-option {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border-radius: 14px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow-1);
+    transition: transform .12s ease, box-shadow .12s ease, border-color .2s ease;
+}
+
+.engine-option:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
+    border-color: rgba(91, 124, 255, 0.5);
+}
+
+.engine-icon {
+    font-size: 1.4rem;
+}
+
+.engine-name {
+    font-weight: 800;
+    margin-top: 6px;
+}
+
+.engine-desc {
+    color: var(--text-muted);
+    font-size: .92rem;
+    margin-top: 4px;
+}
+
+.engine-modal-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+}
+
+@keyframes floatIn {
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ------------------------------------------
+   Accessibility & Motion
+------------------------------------------- */
+:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+    border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ------------------------------------------
+   ComparativeAI / Top5Mini subtle polish
+------------------------------------------- */
+/* These rely on existing components to add only visual refinements */
+.top5mini-list,
+.comparative-ai-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.top5mini-item,
+.comparative-ai-item {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+/* "Browse" buttons in headers */
+.ai-card__browse {
+    border-radius: 10px;
+}
+
+/* Online status coloring (bound to inline styles already) */
+.ai-online {
+    text-shadow: 0 0 10px currentColor;
+}
+
+/* Tiny winner chip in header */
+.ai-winner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.ai-winner__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+    display: inline-block;
+}
+
+/* Email input at top */
+.ai-email-top {
+    width: 260px;
+}
+
+/* Make select arrows nicer on WebKit */
+select.form-select {
+    background-image: none;
+}
+
+/* ------------------------------------------
+   Table & list fine-tuning (just in case)
+------------------------------------------- */
+.ai-list {
+    padding-left: 18px;
+}
+
+/* ------------------------------------------
+   Edge cases & small tweaks
+------------------------------------------- */
+/* Disable pointer events when disabled */
+button[disabled],
+.btn[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Better HR style if any appear */
+hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+}
+
+/* Ensure images never overflow */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== Header layout standardization (paste at EOF) ===== */
+
+/* 3-zone header: [left] [center] [right] */
+.ai-ribbon.ai-header .ai-container {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    /* subtle separation like most app bars */
+    box-shadow: 0 2px 0 0 var(--border);
+}
+
+/* Left: logo/avatar + identity */
+.ai-ribbon-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Center: title + sub centered */
+.ai-ribbon-center {
+    justify-self: center;
+    text-align: center;
+}
+
+.ai-ribbon-center .ai-h2 {
+    margin: 0;
+}
+
+.ai-ribbon-center .ai-sub {
+    margin-top: 2px;
+}
+
+/* Right: actions & inputs right-aligned */
+.ai-ribbon-right {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Ensure consistent control sizing in the header */
+.ai-ribbon.ai-header .btn,
+.ai-ribbon.ai-header .form-control,
+.ai-ribbon.ai-header .form-select,
+.ai-ribbon.ai-header .ai-email-top,
+.ai-ribbon.ai-header .ai-input {
+    height: 40px;
+    line-height: 40px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* Give the “primary action” breathing room and no wrap */
+.ai-ribbon.ai-header .ai-fixed-btn {
+    min-width: 160px;
+    white-space: nowrap;
+}
+
+/* Mobile: stack left → center → right, left-align text, inputs full-width */
+@media (max-width: 720px) {
+    .ai-ribbon.ai-header .ai-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ai-ribbon-left,
+    .ai-ribbon-center,
+    .ai-ribbon-right {
+        justify-self: start;
+        width: 100%;
+    }
+
+    .ai-ribbon-center {
+        text-align: left;
+        /* standard for mobile app bars */
+    }
+
+    .ai-ribbon-right {
+        display: grid;
+        grid-auto-flow: row;
+        gap: 8px;
+    }
+
+    .ai-ribbon.ai-header .ai-email-top,
+    .ai-ribbon.ai-header .form-control,
+    .ai-ribbon.ai-header .form-select {
+        width: 100%;
+    }
+}
+
+/* Optional: subtle sticky glow when scrolled */
+.ai-ribbon.ai-header {
+    box-shadow: inset 0 -1px 0 var(--border);
+}
+
+/* ===== BRIGHTNESS & CONTRAST FIX — DROP-IN OVERRIDES ===== */
+
+/* 1) Sharper dark tokens (higher contrast, clearer elevations) */
+:root {
+    --bg: #0f1220;
+    /* slightly cooler dark */
+    --bg-elev: #141a2a;
+    /* clearer elevation layer */
+    --bg-card: #161d2f;
+    /* opaque (no muddy translucency) */
+    --text: #f3f6ff;
+    /* brighter body text */
+    --text-dim: #c7d2ea;
+    /* still readable */
+    --text-muted: #aab6d1;
+    --border: rgba(255, 255, 255, 0.12);
+    /* lighter dividers */
+}
+
+/* 2) Header: remove black overlay, add subtle brand tint + clarity */
+.ai-ribbon.ai-header {
+    background:
+        linear-gradient(180deg,
+            rgba(91, 124, 255, 0.22) 0%,
+            rgba(91, 124, 255, 0.00) 70%),
+        var(--bg-elev);
+    backdrop-filter: saturate(120%) blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Light mode header stays bright and clean */
+@media (prefers-color-scheme: light) {
+    .ai-ribbon.ai-header {
+        background:
+            linear-gradient(180deg,
+                rgba(91, 124, 255, 0.08) 0%,
+                rgba(91, 124, 255, 0.00) 70%),
+            var(--bg-elev);
+    }
+}
+
+/* Subtitle in header needs more contrast */
+.ai-ribbon.ai-header .ai-sub {
+    color: rgba(243, 246, 255, 0.85);
+}
+
+/* 3) Cards: solid elevated surface for real separation */
+.ai-card {
+    background: var(--bg-elev);
+    border-color: var(--border);
+    box-shadow: var(--shadow-1);
+}
+
+/* 4) Page background: slightly brighter brand glows */
+body {
+    background:
+        radial-gradient(1200px 600px at 10% -10%,
+            rgba(91, 124, 255, 0.18) 0%, transparent 55%),
+        radial-gradient(1000px 500px at 90% -20%,
+            rgba(91, 124, 255, 0.10) 0%, transparent 55%),
+        var(--bg);
+    color: var(--text);
+}
+
+/* 5) Primary button: more presence like modern SaaS */
+.btn-primary {
+    box-shadow: 0 8px 24px rgba(91, 124, 255, 0.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+/* 6) Header bottom line: subtle light divider (not a dark shadow) */
+.ai-ribbon.ai-header .ai-container {
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ===== THEME SYSTEM (paste at EOF) ===== */
+
+/* Make LIGHT the default theme */
+:root {
+    /* Brand (keep your existing) */
+    --brand: #5b7cff;
+    --brand-600: #4a67d9;
+    --brand-700: #3a52ad;
+    --accent: #22c55e;
+    --accent-600: #17a34a;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+
+    /* Light tokens (clean, high-visibility) */
+    --bg: #f7f9fc;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --text: #0f172a;
+    --text-dim: #2b364d;
+    --text-muted: #475569;
+    --border: #e6e8ef;
+    --surface-1: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.02));
+    --glass: rgba(255, 255, 255, 0.75);
+    --ring: 0 0 0 3px rgba(91, 124, 255, 0.18);
+
+    --shadow-1: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --shadow-2: 0 12px 30px rgba(15, 23, 42, 0.12);
+    --radius: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+    --pad: 16px;
+    --gap: 12px;
+    --blur: 12px;
+}
+
+/* Dark (black) theme overrides */
+html[data-theme="dark"] {
+    --bg: #0f1220;
+    --bg-elev: #141a2a;
+    --bg-card: #161d2f;
+    --text: #f3f6ff;
+    --text-dim: #c7d2ea;
+    --text-muted: #aab6d1;
+    --border: rgba(255, 255, 255, 0.12);
+    --surface-1: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    --glass: rgba(255, 255, 255, 0.06);
+    --ring: 0 0 0 3px rgba(91, 124, 255, 0.30);
+
+    --shadow-1: 0 6px 20px rgba(0, 0, 0, 0.25);
+    --shadow-2: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Optional: if you want to honor OS preference on first load,
+   the JS below already does it. This media query only affects
+   users BEFORE JS runs, for a nicer first paint. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+    }
+}
+
+/* Header: remove black veil, use brand-tinted surface (works in both themes) */
+.ai-ribbon.ai-header {
+    background:
+        linear-gradient(180deg,
+            rgba(91, 124, 255, 0.12) 0%,
+            rgba(91, 124, 255, 0.00) 70%),
+        var(--bg-elev);
+    backdrop-filter: saturate(120%) blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* Dark theme header gets a slightly richer tint */
+html[data-theme="dark"] .ai-ribbon.ai-header {
+    background:
+        linear-gradient(180deg,
+            rgba(91, 124, 255, 0.22) 0%,
+            rgba(91, 124, 255, 0.00) 70%),
+        var(--bg-elev);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Cards: solid background for separation */
+.ai-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-1);
+}
+
+/* Page backdrop accents (subtle, legible) */
+body {
+    background:
+        radial-gradient(1200px 600px at 10% -10%,
+            rgba(91, 124, 255, 0.10) 0%, transparent 55%),
+        radial-gradient(1000px 500px at 90% -20%,
+            rgba(91, 124, 255, 0.06) 0%, transparent 55%),
+        var(--bg);
+    color: var(--text);
+}
+
+/* Primary button pop */
+.btn-primary {
+    box-shadow: 0 8px 24px rgba(91, 124, 255, 0.20);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+/* Toggle label helpers */
+.only-light {
+    display: inline;
+}
+
+.only-dark {
+    display: none;
+}
+
+html[data-theme="dark"] .only-light {
+    display: none;
+}
+
+html[data-theme="dark"] .only-dark {
+    display: inline;
+}
+
+/* Smooth theme swap */
+html {
+    transition: background-color .2s ease, color .2s ease;
+}
+
+/* ===== Polished AI response styling ===== */
+.ai-resp {
+    --ai-title: var(--text-strong, #111827);
+    --ai-muted: var(--text-muted, #6b7280);
+    --ai-border: var(--border, rgba(0, 0, 0, .08));
+    --ai-card: var(--ai-surface, #fff);
+    background: var(--ai-card);
+    border: 1px solid var(--ai-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .06);
+}
+
+.ai-resp__title {
+    margin: 0 0 8px 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    font-weight: 800;
+    letter-spacing: .2px;
+    color: var(--ai-title);
+}
+
+.ai-resp__para {
+    margin: 0;
+    color: var(--ai-title);
+}
+
+.ai-resp__list {
+    margin: 8px 0 0 1.1em;
+    padding: 0;
+}
+
+.ai-resp__list>li {
+    margin: 4px 0;
+    line-height: 1.45;
+}
+
+.ai-resp ul ul {
+    margin-top: 4px;
+}
+
+.ai-resp p+ul {
+    margin-top: 8px;
+}
+
+.ai-resp blockquote {
+    margin: 10px 0;
+    padding: 8px 12px;
+    border-left: 3px solid var(--ai-border);
+    color: var(--ai-muted);
+}
+
+.ai-resp pre,
+.ai-resp code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.ai-resp pre {
+    background: rgba(0, 0, 0, .04);
+    border-radius: 10px;
+    padding: 10px;
+    overflow: auto;
+}
+
+/* Dark theme harmony */
+:root[data-theme="dark"] .ai-resp {
+    --ai-title: #e5e7eb;
+    --ai-muted: #9ca3af;
+    --ai-border: rgba(255, 255, 255, .12);
+    --ai-card: #111827;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+}
+
+:root[data-theme="dark"] .ai-resp__para {
+    color: var(--ai-title);
+}
+
+/* Microinteractions */
+.ai-resp:hover {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
+    transition: box-shadow .15s ease;
+}

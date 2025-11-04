@@ -1,0 +1,54 @@
+/* small layout helpers that were inline in <style> */
+.ai-flex-row {
+    display: flex;
+}
+
+.ai-gap-8 {
+    gap: 8px;
+}
+
+.ai-align-center {
+    align-items: center;
+}
+
+.ai-minw-0 {
+    min-width: 0;
+}
+
+.ai-inline {
+    display: flex;
+    align-items: center;
+}
+
+.ai-pad {
+    padding: 10px 12px;
+}
+
+.ai-border-bottom {
+    border-bottom: 1px solid var(--isp-border);
+}
+
+.minw-220 {
+    min-width: 220px;
+}
+
+.minw-240 {
+    min-width: 240px;
+}
+
+.minw-280 {
+    min-width: 280px;
+}
+
+.mt-1 {
+    margin-top: 8px;
+}
+
+.ai-list {
+    padding: 0;
+    list-style: none;
+}
+
+.ai-result {
+    list-style: none;
+}

@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    /* Language and Environment */
+    "target": "ES2022",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    /* Module System */
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    /* Type Safety */
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    /* Path Aliases */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    /* Type Definitions */
+    "types": [
+      "vite/client",
+      "node"
+    ],
+    /* Recommended modern setting for TS 5+ */
+    "verbatimModuleSyntax": true
+  },
+  /* Files to include */
+  "include": [
+    "src",
+    "vite.config.ts",
+    "env.d.ts"
+  ],
+  /* Files / folders to exclude */
+  "exclude": [
+    "dist",
+    "node_modules"
+  ]
+}
